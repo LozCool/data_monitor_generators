@@ -1,3 +1,7 @@
+## 2.2.0
+
+Now allows for the use of @propagate annotation.
+
 ## 2.0.0
 
 Version is now in line with data_monitor package (v2.0.0).

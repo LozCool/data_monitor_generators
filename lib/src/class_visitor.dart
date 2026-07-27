@@ -15,7 +15,7 @@ import 'package:data_monitor/data_monitor.dart';
 ///    ` annotation.
 ///
 ///   2. For those class(s), it saves the name and data type of each
-///      defined field that has an `@monitor` annotation.
+///      defined field that has an `@monitor` or `@propagate` annotation.
 ///
 ///   3. It then adds property getters that have an @cache annotation
 ///      to a map for each field that is referred to by the getter.
@@ -27,25 +27,39 @@ class ClassVisitor {
 
   ClassVisitor({required this._resolver});
 
-  Future<void> visitClass(ClassElement element) async {
+  Future<void> visitClass(
+      ClassElement element) async
+  {
     className = element.name!;
 
     for (FieldElement fieldElement in element.fields) {
-      await visitClassField(fieldElement);
+      visitClassField(fieldElement);
     }
     for (GetterElement getterElement in element.getters) {
       await visitClassGetter(getterElement);
     }
   }
 
-  Future<void> visitClassField(FieldElement element) async {
-    if (TypeChecker.typeNamed(Monitor).hasAnnotationOf(element)) {
-      fields[element.name!] = FieldContainer(element.type);
+  void visitClassField(
+      FieldElement element)
+  {
+    bool isMonitored  = TypeChecker.typeNamed(MonitorAnnotation  ).hasAnnotationOf(element);
+    bool isPropagated = TypeChecker.typeNamed(PropagateAnnotation).hasAnnotationOf(element);
+
+    if (isMonitored || isPropagated) {
+      fields[element.name!] = FieldContainer(
+                                  isFinal: element.isFinal,
+                                  isMonitored: isMonitored,
+                                  isPropagated: isPropagated,
+                                  type: element.type,
+                              );
     }
   }
 
-  Future<void> visitClassGetter(GetterElement element) async {
-    if (TypeChecker.typeNamed(Cache).hasAnnotationOf(element)) {
+  Future<void> visitClassGetter(
+      GetterElement element) async
+  {
+    if (TypeChecker.typeNamed(CacheAnnotation).hasAnnotationOf(element)) {
       AstNode? codeFragment = await _resolver.astNodeFor(element.firstFragment);
       String?  codeSource   = codeFragment?.toSource();
 
@@ -62,12 +76,22 @@ class ClassVisitor {
 
 class FieldContainer
 {
+  final bool                  isFinal;
+  final bool                  isMonitored;
+  final bool                  isPropagated;
   final DartType              type;
   final Map<String, DartType> properties = {};
 
-  FieldContainer(this.type);
+  FieldContainer(
+      {
+        required this.type,
+        required this.isFinal,
+        required this.isMonitored,
+        required this.isPropagated
+      }
+  );
 
-  void operator []=(String name, DartType type) {
-    properties[name] = type;
+  void operator []=(String newName, DartType newType) {
+    properties[newName] = newType;
   }
 }
