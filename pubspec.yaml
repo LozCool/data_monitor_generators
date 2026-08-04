@@ -12,7 +12,7 @@ dependencies:
 
   analyzer: ^13.0.0
   build: ^4.0.6
-  data_monitor: ^2.2.0
+  data_monitor: ^2.2.2
   source_gen: ^4.2.3
 
 dev_dependencies:
