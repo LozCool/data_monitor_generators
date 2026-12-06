@@ -1,3 +1,7 @@
+## 2.3.0
+
+Uses analyser 14.7.0.
+
 ## 2.2.2
 
 Version brought in line with data_monitor.

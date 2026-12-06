@@ -10,3 +10,6 @@ dcm:
     prefer-prefixed-global-constants: false
     prefer-shorthands-with-static-fields: false
     prefer-shorthands-with-enums: false
+analyzer:
+  exclude:
+    - build/**

@@ -9,8 +9,8 @@ as developer dependencies:
 
 ```
 dev_dependencies:
-  build_runner: ^2.15.0
-  data_monitor_generators: ^1.1.3
+  build_runner: ^2.16.2
+  data_monitor_generators: ^2.3.0
 ```
 
 Then run (in a console) the following before you build / run your
