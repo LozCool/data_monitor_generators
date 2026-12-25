@@ -1,7 +1,7 @@
 name: data_monitor_generators
 description: "A package that encapsulates Build Generators for the data_monitor package."
 repository: https://github.com/LozCool/data_monitor_generators
-version: 2.3.0
+version: 2.4.0
 
 environment:
   sdk: ^3.12.0
@@ -12,7 +12,7 @@ dependencies:
 
   analyzer: ^14.7.0
   build: ^5.0.0
-  data_monitor: ^2.3.0
+  data_monitor: ^2.4.0
   source_gen: ^4.3.1
 
 dev_dependencies:

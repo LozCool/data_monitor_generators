@@ -1,3 +1,7 @@
+## 2.4.0
+
+For use with data_monitor v2.4.0
+
 ## 2.3.0
 
 Uses analyser 14.7.0.
