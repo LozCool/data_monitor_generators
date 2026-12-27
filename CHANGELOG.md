@@ -1,3 +1,7 @@
+## 2.4.2
+
+For use with data_monitor v2.4.2
+
 ## 2.4.0
 
 For use with data_monitor v2.4.0
